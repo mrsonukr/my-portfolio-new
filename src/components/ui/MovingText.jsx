@@ -1,6 +1,7 @@
 import React from "react";
 
 const words = ["Responsive", "Dynamic", "Intuitive", "Innovative", "Scalable"];
+const colors = ["text-primary", "text-blue-400", "text-green-400", "text-purple-400", "text-pink-400"];
 
 const MovingText = () => {
   return (
@@ -11,7 +12,7 @@ const MovingText = () => {
         {words.map((word, index) => (
           <span
             key={index}
-            className="word block h-full leading-10 pl-1.5 text-primary hue-rotate-[120deg] animate-spin_4991"
+            className={`word block h-full leading-10 pl-1.5 ${colors[index % colors.length]} animate-spin_4991`}
           >
             {word}
           </span>

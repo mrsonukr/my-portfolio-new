@@ -28,11 +28,7 @@ export const featuredProjects = [
     date: "January 2024",
     demo: "https://demo.example.com",
     github: "https://github.com/example/project"
-  }
-];
-
-export const allProjects = [
-  ...featuredProjects,
+  },
   {
     id: 4,
     title: "Task Management App",
@@ -52,7 +48,11 @@ export const allProjects = [
     date: "November 2023",
     demo: "https://demo.example.com",
     github: "https://github.com/example/project"
-  },
+  }
+];
+
+export const allProjects = [
+  ...featuredProjects,
   {
     id: 6,
     title: "UI Component Library",

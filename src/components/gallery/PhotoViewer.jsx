@@ -43,21 +43,23 @@ export const PhotoViewer = ({
       />
 
       {/* Navigation Buttons */}
-      <button
-        onClick={onPrev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-200 text-white hover:scale-110"
-        disabled={currentIndex === 0}
-      >
-        <ChevronLeft size={24} />
-      </button>
+      {currentIndex > 0 && (
+        <button
+          onClick={onPrev}
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-200 text-white hover:scale-110"
+        >
+          <ChevronLeft size={24} />
+        </button>
+      )}
 
-      <button
-        onClick={onNext}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-200 text-white hover:scale-110"
-        disabled={currentIndex === photos.length - 1}
-      >
-        <ChevronRight size={24} />
-      </button>
+      {currentIndex < photos.length - 1 && (
+        <button
+          onClick={onNext}
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-200 text-white hover:scale-110"
+        >
+          <ChevronRight size={24} />
+        </button>
+      )}
 
       {/* Close Button */}
       <button
@@ -70,18 +72,12 @@ export const PhotoViewer = ({
       {/* Action Buttons */}
       <div className="absolute top-4 left-4 z-10 flex gap-2">
         <button className="p-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-200 text-white hover:scale-110">
-          <Heart size={20} />
-        </button>
-        <button className="p-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-200 text-white hover:scale-110">
-          <Share2 size={20} />
-        </button>
-        <button className="p-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-200 text-white hover:scale-110">
           <Download size={20} />
         </button>
       </div>
 
       {/* Image Container */}
-      <div className="relative max-w-[90vw] max-h-[90vh] mx-4">
+      <div className="relative max-w-[90vw] max-h-[85vh] mx-4 flex items-center justify-center">
         {!isImageLoaded && (
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="animate-spin rounded-full h-8 w-8 border-2 border-white/30 border-t-white" />
@@ -98,15 +94,10 @@ export const PhotoViewer = ({
         />
       </div>
 
-      {/* Image Info */}
+      {/* Counter */}
       <div className="absolute bottom-4 left-4 right-4 z-10">
-        <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-white max-w-md mx-auto">
-          <h3 className="font-semibold text-lg mb-1">{currentPhoto.alt}</h3>
-          <p className="text-sm opacity-90 mb-2">by {currentPhoto.photographer}</p>
-          <div className="flex items-center justify-between text-xs opacity-75">
-            <span className="bg-white/20 px-2 py-1 rounded-full">{currentPhoto.category}</span>
-            <span>{currentIndex + 1} of {photos.length}</span>
-          </div>
+        <div className="bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-white text-sm max-w-fit mx-auto">
+          {currentIndex + 1} / {photos.length}
         </div>
       </div>
     </div>

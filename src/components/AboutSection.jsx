@@ -79,9 +79,14 @@ const AboutSection = () => {
         <h2 ref={headingRef} className="text-4xl font-bold text-center mb-8 text-white">
           About Me
         </h2>
-        <p ref={textRef} className="text-center text-gray-300 mx-auto mb-12 text-lg leading-relaxed max-w-3xl">
-          I'm a dedicated Computer Science Engineering student with a passion for building meaningful solutions. With over two years of practical experience, I specialize in full-stack development and UI/UX design, creating innovative projects that address real-world challenges. My journey is driven by a strong desire to learn, code, and design—constantly exploring new ways to push the limits of technology.
-        </p>
+        <div ref={textRef} className="text-center text-gray-300 mx-auto mb-12 text-lg leading-relaxed max-w-3xl space-y-4">
+          <p>
+            I'm a passionate Computer Science Engineering student with over {experience} years of hands-on experience in full-stack development and UI/UX design. I enjoy building modern, user-friendly applications that combine clean design with efficient functionality. From designing intuitive interfaces to developing scalable web applications, I love turning ideas into practical solutions that solve real-world problems.
+          </p>
+          <p>
+            Driven by curiosity and a continuous learning mindset, I'm always exploring new technologies, frameworks, and development practices to improve my skills. My goal is to create impactful digital products while growing as a developer and designer, embracing every project as an opportunity to innovate, learn, and push the boundaries of technology.
+          </p>
+        </div>
 
         <div ref={cardsRef} className="flex flex-row flex-wrap justify-center gap-4 max-w-5xl mx-auto px-2">
           <div className="card w-[30%] min-w-[100px] max-w-[150px]">

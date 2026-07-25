@@ -8,7 +8,17 @@ import {
   FaEnvelope,
   FaMapMarkerAlt,
   FaPhone,
+  FaReact,
+  FaNodeJs,
+  FaJs,
+  FaHtml5,
+  FaCss3Alt,
+  FaPhp,
+  FaDatabase,
+  FaFigma,
+  FaVideo,
 } from "react-icons/fa";
+import { SiTypescript, SiTailwindcss, SiMongodb, SiAdobephotoshop } from "react-icons/si";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +29,7 @@ const About = () => {
   const contactRef = useRef(null);
   const progressBarsRef = useRef([]);
   const imageRef = useRef(null);
+  const skillIconsRef = useRef([]);
 
   const education = [
     {
@@ -46,73 +57,73 @@ const About = () => {
       name: "React.js",
       level: "Expert",
       percentage: 90,
-      category: "Frontend",
+      icon: <FaReact className="w-6 h-6 text-primary" />,
     },
     {
       name: "Node.js",
       level: "Advanced",
       percentage: 85,
-      category: "Backend",
+      icon: <FaNodeJs className="w-6 h-6 text-primary" />,
     },
     {
       name: "JavaScript",
       level: "Expert",
       percentage: 95,
-      category: "Programming",
+      icon: <FaJs className="w-6 h-6 text-primary" />,
     },
     {
       name: "TypeScript",
       level: "Advanced",
       percentage: 80,
-      category: "Programming",
+      icon: <SiTypescript className="w-6 h-6 text-primary" />,
     },
     {
       name: "HTML/CSS",
       level: "Expert",
       percentage: 90,
-      category: "Frontend",
+      icon: <FaHtml5 className="w-6 h-6 text-primary" />,
     },
     {
       name: "Tailwind CSS",
       level: "Expert",
       percentage: 95,
-      category: "Frontend",
+      icon: <SiTailwindcss className="w-6 h-6 text-primary" />,
     },
     {
       name: "PHP",
       level: "Intermediate",
       percentage: 70,
-      category: "Backend",
+      icon: <FaPhp className="w-6 h-6 text-primary" />,
     },
     {
       name: "MongoDB",
       level: "Advanced",
       percentage: 85,
-      category: "Backend",
+      icon: <SiMongodb className="w-6 h-6 text-primary" />,
     },
     {
       name: "MySQL",
       level: "Advanced",
       percentage: 80,
-      category: "Backend",
+      icon: <FaDatabase className="w-6 h-6 text-primary" />,
     },
     {
       name: "Figma",
       level: "Expert",
       percentage: 90,
-      category: "Design",
+      icon: <FaFigma className="w-6 h-6 text-primary" />,
     },
     {
       name: "Adobe Photoshop",
       level: "Advanced",
       percentage: 85,
-      category: "Design",
+      icon: <SiAdobephotoshop className="w-6 h-6 text-primary" />,
     },
     {
       name: "Video Editing",
       level: "Intermediate",
       percentage: 75,
-      category: "Media",
+      icon: <FaVideo className="w-6 h-6 text-primary" />,
     },
   ];
 
@@ -181,6 +192,28 @@ const About = () => {
                 trigger: bar,
                 start: "top 90%",
                 once: true, // This ensures animation plays only once
+              },
+            }
+          );
+        }
+      });
+
+      // Circular progress animation
+      skillIconsRef.current.forEach((icon, index) => {
+        if (icon) {
+          gsap.fromTo(
+            icon,
+            { 
+              background: `conic-gradient(#22c55e 0%, #374151 0%)`,
+            },
+            {
+              background: `conic-gradient(#22c55e ${skills[index].percentage}%, #374151 ${skills[index].percentage}%)`,
+              duration: 1.5,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: icon,
+                start: "top 90%",
+                once: true,
               },
             }
           );
@@ -279,26 +312,35 @@ const About = () => {
           <h2 className="text-3xl font-bold mb-8 text-white">
             Skills & Expertise
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {skills.map((skill, index) => (
               <div
                 key={index}
-                className="bg-gray-800 p-6 rounded-lg"
+                className="group relative bg-gray-800 p-4 rounded-xl hover:bg-gray-750 transition-all duration-300"
               >
-                <div className="flex justify-between items-center mb-2">
-                  <h3 className="text-lg font-semibold text-white">
-                    {skill.name}
-                  </h3>
-                  <span className="text-sm font-medium text-primary">
-                    {skill.level}
-                  </span>
-                </div>
-                <div className="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
-                  <div
-                    ref={(el) => (progressBarsRef.current[index] = el)}
-                    className="h-full bg-primary rounded-full"
-                    style={{ width: "0%" }}
-                  />
+                <div className="flex flex-col items-center gap-3">
+                  <div 
+                    ref={(el) => (skillIconsRef.current[index] = el)}
+                    className="relative w-14 h-14 flex items-center justify-center"
+                    style={{
+                      background: `conic-gradient(#22c55e 0%, #374151 0%)`,
+                      borderRadius: '50%',
+                    }}
+                  >
+                    <div className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center">
+                      <div className="text-primary">
+                        {skill.icon}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-center">
+                    <h3 className="text-sm font-semibold text-white">
+                      {skill.name}
+                    </h3>
+                    <span className="text-xs text-primary">
+                      {skill.level}
+                    </span>
+                  </div>
                 </div>
               </div>
             ))}

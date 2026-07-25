@@ -1,26 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import ProjectCard from './ProjectCard';
+import { featuredProjects } from '../data/projects';
 
 const ProjectsSection = () => {
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        const response = await fetch('https://api.mssonukr.workers.dev/api/repos/mrsonukr');
-        const data = await response.json();
-        const featuredProjects = data.filter(project => project.featurePost === "true");
-        setProjects(featuredProjects);
-      } catch (error) {
-        console.error('Error fetching projects:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProjects();
-  }, []);
+  const projects = featuredProjects;
 
   return (
     <section className="py-24 bg-gray-900">
@@ -28,16 +11,10 @@ const ProjectsSection = () => {
         <h2 className="text-4xl font-bold text-center mb-12 text-white">
           Featured Projects
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {loading ? (
-            Array.from({ length: 3 }).map((_, i) => (
-              <ProjectCard key={`skeleton-${i}`} loading={true} />
-            ))
-          ) : (
-            projects.map((project) => (
-              <ProjectCard key={project.id} project={project} loading={false} />
-            ))
-          )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
         </div>
       </div>
     </section>

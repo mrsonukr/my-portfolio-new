@@ -27,16 +27,6 @@ const ImageCard = ({ photo, onClick }) => {
         loading="lazy"
       />
       
-      {/* Always visible bottom info overlay */}
-      {isLoaded && (
-        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3">
-          <div className="text-white">
-            <p className="text-xs font-medium mb-1 opacity-90">{photo.category}</p>
-            <p className="text-xs opacity-75">by {photo.photographer}</p>
-          </div>
-        </div>
-      )}
-      
       {isError && (
         <div className="flex items-center justify-center h-48 text-gray-600">
           <p className="text-sm">Failed to load image</p>
