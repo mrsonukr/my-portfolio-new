@@ -254,3 +254,32 @@ body {
         transform: translate(-100%, -100%) translate3d(0, 0, 0);
     }
 }
+
+.logo-dot {
+    display: inline-block;
+    transform-origin: 50% 90%;
+    animation: logoDotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes logoDotPulse {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: none;
+    }
+    8% {
+        transform: scale(1.45);
+        text-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
+    }
+    16% {
+        transform: scale(0.95);
+        text-shadow: none;
+    }
+    24% {
+        transform: scale(1.25);
+        text-shadow: 0 0 9px rgba(255, 255, 255, 0.5);
+    }
+    34% {
+        transform: scale(1);
+        text-shadow: none;
+    }
+}

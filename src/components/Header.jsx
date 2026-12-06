@@ -1,57 +1,25 @@
-import React, { useState, useCallback, memo, useRef, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import React, { useState, useCallback, memo, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import GooeyNav from "./GooeyNav";
+
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Gallery", href: "/gallery" },
+];
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const location = useLocation();
-  const navRef = useRef(null);
-  const [activeIndicatorStyle, setActiveIndicatorStyle] = useState({ left: 0, width: 0, opacity: 0 });
   const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const toggleMenu = useCallback(() => {
     setMenuOpen((prev) => !prev);
   }, []);
 
-  // Update active indicator position based on current route
-  const updateActiveIndicator = () => {
-    if (!navRef.current) return;
-
-    const navItems = navRef.current.querySelectorAll('a[data-nav-item]');
-    const currentPath = location.pathname;
-    let isActive = false;
-
-    navItems.forEach((item) => {
-      const href = item.getAttribute('href');
-      if (href === currentPath || (currentPath === '/' && href === '/')) {
-        const rect = item.getBoundingClientRect();
-        const parentRect = navRef.current.getBoundingClientRect();
-        setActiveIndicatorStyle({
-          left: rect.left - parentRect.left,
-          width: rect.width,
-          opacity: 1
-        });
-        isActive = true;
-      }
-    });
-
-    // Hide indicator if no item is active
-    if (!isActive) {
-      setActiveIndicatorStyle(prev => ({ ...prev, opacity: 0 }));
-    }
-  };
-
-  useEffect(() => {
-    updateActiveIndicator();
-
-    // Update indicator on route change
-    const handleRouteChange = () => {
-      setTimeout(updateActiveIndicator, 0);
-    };
-
-    handleRouteChange();
-  }, [location.pathname]);
-
-  // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -61,29 +29,25 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: "Home", href: "/" },
-    { label: "Projects", href: "/projects" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
-    { label: "Gallery", href: "/gallery" },
-  ];
-
   const isActive = (path) => location.pathname === path;
+  const activeIndex = Math.max(
+    0,
+    navLinks.findIndex((link) => link.href === location.pathname)
+  );
 
   return (
     <header className="fixed top-0 left-0 w-full z-[55]">
       {/* iOS Liquid Glass Background */}
-      <div className={`absolute inset-0 transition-all duration-300 ${
+      <div className={`absolute inset-x-0 top-0 h-[calc(100%+64px)] transition-all duration-300 [mask-image:linear-gradient(to_bottom,black_35%,transparent_90%)] [-webkit-mask-image:linear-gradient(to_bottom,black_35%,transparent_90%)] ${
         isScrolled
           ? 'bg-gray-900/70 backdrop-blur-2xl'
           : 'bg-transparent'
       }`}></div>
-      
+
       {/* Content */}
       <div className="relative flex justify-between items-center p-4 md:px-8 md:py-4">
-        <Link to="/" className="text-[32px] font-bold text-white relative z-10 transition-all duration-300 hover:scale-105">
-          mrsonu.
+        <Link to="/" className="text-[32px] font-bold text-white relative z-10">
+          mrsonu<span className="logo-dot">.</span>
         </Link>
 
         {/* Hamburger Icon */}
@@ -105,33 +69,27 @@ const Header = () => {
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-2 relative z-10" ref={navRef}>
-          <div className="flex items-center bg-[#1F2937] backdrop-blur-sm rounded-full p-1 gap-1 relative">
-            {/* iOS Liquid Effect - Active Indicator */}
-            <div
-              className="absolute top-1 h-[calc(100%-0.5rem)] bg-white rounded-full transition-[left,width,opacity] duration-300 ease-out pointer-events-none"
-              style={{
-                left: `${activeIndicatorStyle.left}px`,
-                width: `${activeIndicatorStyle.width}px`,
-                opacity: activeIndicatorStyle.opacity
-              }}
-            />
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                data-nav-item
-                className={`flex items-center px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-300 relative z-10 ${
-                  isActive(link.href)
-                    ? 'text-black'
-                    : 'text-slate-300 hover:text-primary'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
+        <div className="hidden md:block relative z-10">
+          <GooeyNav
+            items={navLinks.map(({ label }) => ({ label }))}
+            activeIndex={activeIndex}
+            onChange={(index) => navigate(navLinks[index].href)}
+            theme="dark"
+            color="#ffffff"
+            activeTextColor="#000000"
+            colors={["#ffffff", "#00ff00"]}
+            size="md"
+            frame={true}
+            particleCount={15}
+            spread={56}
+            animationTime={600}
+            timeVariance={300}
+            gooeyness={0.5}
+            wobble={0.5}
+            hoverEffect={true}
+            style={{ '--gn-frame': 'rgba(31, 41, 55, 0.78)' }}
+          />
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -142,7 +100,7 @@ const Header = () => {
       >
         {/* Mobile Menu iOS Glass Background */}
         <div className="absolute inset-0 bg-gray-900/80 backdrop-blur-2xl"></div>
-        
+
         {/* Mobile Menu Content */}
         <div className="relative px-4 pb-6 pt-4 space-y-2">
           {navLinks.map((link) => (
