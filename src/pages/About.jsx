@@ -353,28 +353,31 @@ const About = () => {
             Contact Information
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="flex items-center gap-4 contact-item">
-              <FaEnvelope className="w-6 h-6 text-primary" />
+            <div className="bg-gray-800 rounded-3xl h-12 flex items-center gap-4 contact-item">
+              <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                <FaEnvelope className="w-6 h-6 text-black" />
+              </div>
               <div>
-                <h3 className="font-medium text-white">Email</h3>
                 <p className="text-gray-300">
                   mssonukr@gmail.com
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-4 contact-item">
-              <FaMapMarkerAlt className="w-6 h-6 text-primary" />
+            <div className="bg-gray-800 rounded-3xl h-12 flex items-center gap-4 contact-item">
+              <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                <FaMapMarkerAlt className="w-6 h-6 text-black" />
+              </div>
               <div>
-                <h3 className="font-medium text-white">Location</h3>
                 <p className="text-gray-300">
                   Ambala, Haryana - 133207
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-4 contact-item">
-              <FaPhone className="w-6 h-6 text-primary rotate-90" />
+            <div className="bg-gray-800 rounded-3xl h-12 flex items-center gap-4 contact-item">
+              <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                <FaPhone className="w-6 h-6 text-black rotate-90" />
+              </div>
               <div>
-                <h3 className="font-medium text-white">Phone</h3>
                 <p className="text-gray-300">
                   +91 70615 43815
                 </p>
