@@ -5,14 +5,14 @@
 :root {
     --green: #00ff00;
     --link: #475467;
-    --black: #101828;
+    --black: #0A0A0A;
     --font: 'Inter Variable', sans-serif;
     --border-color: #e4e7ec;
 }
 
 body {
     font-family: 'Inter Variable', sans-serif;
-    background-color: #111827;
+    background-color: #0A0A0A;
 }
 
 .hamburger {
@@ -212,11 +212,11 @@ body {
     right: 5px;
     bottom: 5px;
     z-index: 2;
-    background: rgba(31, 41, 55, .95);
+    background: rgba(23, 23, 23, .95);
     backdrop-filter: blur(24px);
     border-radius: 10px;
     overflow: hidden;
-    outline: 2px solid #1F2937;
+    outline: 2px solid #171717;
 }
 
 .blob {

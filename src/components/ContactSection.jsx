@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 const ContactSection = () => {
   const sectionRef = useRef(null);
   const formRef = useRef(null);
+  const headingRef = useRef(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
@@ -15,7 +16,26 @@ const ContactSection = () => {
     const section = sectionRef.current;
     const form = formRef.current;
 
-    gsap.set(form.children, { 
+    const letters = headingRef.current.querySelectorAll('.contact-letter');
+    gsap.fromTo(
+      letters,
+      { opacity: 0, y: 24, filter: 'blur(8px)' },
+      {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        duration: 0.7,
+        stagger: 0.05,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: headingRef.current,
+          start: 'top 88%',
+          once: true,
+        },
+      }
+    );
+
+    gsap.set(form.children, {
       opacity: 0,
       y: 50 
     });
@@ -64,13 +84,21 @@ const ContactSection = () => {
 
   return (
     <section
+      id="contact"
       ref={sectionRef}
       className="py-24 bg-gray-900"
     >
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-4xl font-bold text-center mb-12 text-white">
-            Let's Connect
+          <h2
+            ref={headingRef}
+            className="text-4xl font-bold text-center mb-12 text-white"
+          >
+            {"Let's Connect".split('').map((char, i) => (
+              <span key={i} className="contact-letter inline-block">
+                {char === ' ' ? ' ' : char}
+              </span>
+            ))}
           </h2>
           
           {submitStatus === 'success' && (

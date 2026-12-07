@@ -5,7 +5,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-950 text-white pt-16 pb-8">
+    <footer className="bg-transparent text-white pt-16 pb-8 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {/* About Section */}
@@ -88,7 +88,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/about"
+                  href="/#about"
                   className="text-gray-400 hover:text-primary transition-colors"
                   aria-label="About Page"
                 >
@@ -106,7 +106,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/contact"
+                  href="/#contact"
                   className="text-gray-400 hover:text-primary transition-colors"
                   aria-label="Contact Page"
                 >
@@ -143,7 +143,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="/about"
+                    href="/#about"
                     className="text-gray-400 hover:text-primary transition-colors"
                     aria-label="About Page"
                   >
@@ -161,7 +161,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="/contact"
+                    href="/#contact"
                     className="text-gray-400 hover:text-primary transition-colors"
                     aria-label="Contact Page"
                   >

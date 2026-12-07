@@ -2,7 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Button from './ui/Button';
-import { 
+import {
   SiReact,
   SiJavascript,
   SiCss3,
@@ -14,81 +14,69 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 const skills = [
-  { name: 'React', percentage: 90, icon: SiReact },
-  { name: 'JavaScript', percentage: 85, icon: SiJavascript },
-  { name: 'CSS', percentage: 88, icon: SiCss3 },
-  { name: 'MongoDB', percentage: 82, icon: SiMongodb },
-  { name: 'Node.js', percentage: 80, icon: SiNodedotjs },
-  { name: 'Tailwind', percentage: 92, icon: SiTailwindcss },
+  { name: 'React', level: 'Expert', percentage: 90, icon: SiReact },
+  { name: 'JavaScript', level: 'Expert', percentage: 85, icon: SiJavascript },
+  { name: 'CSS', level: 'Expert', percentage: 88, icon: SiCss3 },
+  { name: 'MongoDB', level: 'Advanced', percentage: 82, icon: SiMongodb },
+  { name: 'Node.js', level: 'Advanced', percentage: 80, icon: SiNodedotjs },
+  { name: 'Tailwind', level: 'Expert', percentage: 92, icon: SiTailwindcss },
 ];
 
 const SkillsSection = () => {
-  const sectionRef = useRef(null);
-  const contentRef = useRef(null);
-  const skillsRef = useRef(null);
+  const gridRef = useRef(null);
   const progressBarsRef = useRef([]);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const content = contentRef.current;
-    const skillsContainer = skillsRef.current;
+    const ctx = gsap.context(() => {
+      const cards = gridRef.current.querySelectorAll('.bento-card');
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 40, scale: 0.97 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: 'top 85%',
+            once: true,
+          },
+        }
+      );
 
-    gsap.set([content.children, skillsContainer.children], { 
-      opacity: 0,
-      y: 50 
-    });
-
-    // Animate content
-    gsap.to(content.children, {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      stagger: 0.2,
-      scrollTrigger: {
-        trigger: section,
-        start: "top 85%",
-        once: true // This ensures animation plays only once
-      }
-    });
-
-    // Animate skill items and their progress bars
-    skills.forEach((skill, index) => {
-      const skillItem = skillsContainer.children[index];
-      const progressBar = progressBarsRef.current[index];
-      
-      gsap.to(skillItem, {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        scrollTrigger: {
-          trigger: skillItem,
-          start: "top 85%",
-          once: true, // This ensures animation plays only once
-          onEnter: () => {
-            // Animate progress bar as soon as the skill item appears
-            gsap.fromTo(progressBar,
-              { width: '0%' },
-              {
-                width: `${skill.percentage}%`,
-                duration: 1.5,
-                ease: "power2.out",
-                immediateRender: true
-              }
-            );
-          }
+      progressBarsRef.current.forEach((bar, index) => {
+        if (bar) {
+          gsap.fromTo(
+            bar,
+            { width: '0%' },
+            {
+              width: `${skills[index].percentage}%`,
+              duration: 1.5,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: bar,
+                start: 'top 92%',
+                once: true,
+              },
+            }
+          );
         }
       });
     });
+
+    return () => ctx.revert();
   }, []);
 
+  const cardClass =
+    'bento-card relative bg-gray-800/60 backdrop-blur-sm border border-white/5 rounded-2xl p-6 overflow-hidden transition-colors duration-300 hover:border-primary/30';
+
   return (
-    <section
-      ref={sectionRef}
-      className="py-24 bg-gray-900 relative"
-    >
-      {/* Background Pattern and Blurred Circles */}
+    <section className="py-24 bg-gray-900 relative">
+      {/* Background Pattern */}
       <div className="absolute inset-0 pointer-events-none">
-        {/* SVG Dot Grid */}
         <div className="absolute inset-0 opacity-[0.1]">
           <svg
             width="100%"
@@ -112,55 +100,63 @@ const SkillsSection = () => {
                 />
               </pattern>
             </defs>
-            <rect
-              width="100%"
-              height="100%"
-              fill="url(#dotGrid)"
-            />
+            <rect width="100%" height="100%" fill="url(#dotGrid)" />
           </svg>
         </div>
-        {/* Blurred Circles - Adjusted Positioning */}
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col lg:flex-row gap-12 items-center">
-          <div ref={contentRef} className="flex-1">
-            <h2 className="text-4xl font-bold mb-6 text-white">
-              Why Hire Me For Your Next Project?
-            </h2>
-            <p className="text-gray-300 mb-8 text-lg leading-relaxed">
-              I'm a specialist in UI/UX Design. My passion is designing & solving problems through user experience and research.
-            </p>
-            <Button
-              variant="primary"
-              label="Hire Me"
-              href="/contact"
-            />
+      <div className="max-w-6xl mx-auto px-4 relative z-10">
+        {/* Bento Grid */}
+        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+          {/* Hire Me — large card */}
+          <div className={`${cardClass} sm:col-span-2 lg:row-span-3 flex flex-col justify-between`}>
+            <div>
+              <span className="text-xs font-mono text-primary tracking-widest uppercase">
+                01 / Why me
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mt-4 leading-tight">
+                Why Hire Me For Your{' '}
+                <span className="text-primary">Next Project?</span>
+              </h2>
+              <p className="text-gray-300 mt-4 leading-relaxed">
+                I'm a specialist in UI/UX Design. My passion is designing &
+                solving problems through user experience and research.
+              </p>
+            </div>
+            <div className="mt-8">
+              <Button variant="primary" label="Hire Me" href="/contact" />
+            </div>
           </div>
 
-          <div ref={skillsRef} className="flex-1 w-full">
-            {skills.map((skill, index) => {
-              const Icon = skill.icon;
-              return (
-                <div key={skill.name} className="mb-6">
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <Icon className="w-5 h-5 text-primary" />
-                      <span className="font-medium text-white">{skill.name}</span>
-                    </div>
-                    <span className="text-primary font-medium">{skill.percentage}%</span>
-                  </div>
-                  <div className="h-2 bg-gray-700 rounded-full overflow-hidden">
-                    <div 
-                      ref={el => progressBarsRef.current[index] = el}
-                      className="h-full bg-primary rounded-full"
-                      style={{ width: '0%' }}
-                    />
-                  </div>
+          {/* Skill tiles — stat style */}
+          {skills.map((skill, index) => {
+            const Icon = skill.icon;
+            return (
+              <div key={skill.name} className={`${cardClass} lg:col-span-1 !p-5`}>
+                <div className="flex items-center gap-2">
+                  <Icon className="w-4 h-4 text-primary" />
+                  <span className="text-xs font-mono text-gray-400 tracking-widest uppercase">
+                    {skill.name}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="text-5xl font-bold text-white tracking-tight leading-none">
+                    {skill.percentage}
+                  </span>
+                  <span className="text-lg font-semibold text-gray-400">%</span>
+                </div>
+                <p className="text-xs text-gray-400 mt-2">{skill.level}</p>
+                <div className="h-1 bg-gray-700 rounded-full overflow-hidden mt-4">
+                  <div
+                    ref={(el) => (progressBarsRef.current[index] = el)}
+                    className="h-full bg-primary rounded-full"
+                    style={{ width: '0%' }}
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

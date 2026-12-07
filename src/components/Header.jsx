@@ -5,8 +5,6 @@ import GooeyNav from "./GooeyNav";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
   { label: "Gallery", href: "/gallery" },
 ];
 
@@ -89,7 +87,7 @@ const Header = () => {
             gooeyness={0.5}
             wobble={0.5}
             hoverEffect={true}
-            style={{ '--gn-frame': 'rgba(31, 41, 55, 0.78)', '--gn-frame-shadow': 'none' }}
+            style={{ '--gn-frame': 'rgba(23, 23, 23, 0.78)', '--gn-frame-shadow': 'none' }}
           />
         </div>
       </div>
