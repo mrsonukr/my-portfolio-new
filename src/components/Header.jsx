@@ -1,6 +1,8 @@
-import React, { useState, useCallback, memo, useEffect } from "react";
+import React, { useState, useCallback, memo, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import GooeyNav from "./GooeyNav";
+import { Shuffle } from "lucide-react";
+import { setAccent, useAccentColor } from "../theme";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -8,11 +10,38 @@ const navLinks = [
   { label: "Gallery", href: "/gallery" },
 ];
 
+const ACCENT_OPTIONS = ['#00FF88', '#CCFF00', '#00E5FF', '#A855F7', '#FF7A00'];
+
+const nextAccent = (current) => {
+  const i = ACCENT_OPTIONS.findIndex(
+    (c) => c.toLowerCase() === String(current).toLowerCase()
+  );
+  return ACCENT_OPTIONS[(i + 1) % ACCENT_OPTIONS.length];
+};
+
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const accent = useAccentColor();
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const pickerRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!pickerOpen) return;
+    const close = (e) => {
+      if (!pickerRef.current?.contains(e.target)) setPickerOpen(false);
+    };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [pickerOpen]);
+
+  useEffect(() => {
+    const stored = localStorage.getItem('accent-color');
+    if (stored && stored !== accent) setAccent(stored);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const toggleMenu = useCallback(() => {
     setMenuOpen((prev) => !prev);
@@ -46,9 +75,54 @@ const Header = () => {
 
       {/* Content */}
       <div className="relative flex justify-between items-center p-4 md:px-8 md:py-4">
-        <Link to="/" className="text-[32px] font-bold text-white relative z-10">
-          mrsonu<span className="logo-dot">.</span>
-        </Link>
+        <div className="text-[32px] font-bold text-white relative z-10 flex items-baseline">
+          <Link to="/">mrs</Link>
+          <div ref={pickerRef} className="relative">
+            <button
+              type="button"
+              className="logo-picker"
+              title="Pick theme color"
+              aria-label="Pick theme color"
+              onClick={() => setPickerOpen((v) => !v)}
+            />
+            {pickerOpen && (
+              <div className="logo-picker-menu absolute top-full left-1/2 -mt-2 flex flex-col gap-2 bg-gray-800/90 backdrop-blur-md border border-white/10 rounded-full p-2 shadow-xl">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = nextAccent(accent);
+                    localStorage.setItem(
+                      'accent-index',
+                      String(ACCENT_OPTIONS.indexOf(next))
+                    );
+                    setAccent(next, false);
+                    setPickerOpen(false);
+                  }}
+                  className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-white/70 hover:text-white hover:border-white/60 hover:scale-125 transition-all"
+                  aria-label="Next color"
+                  title="Next color"
+                >
+                  <Shuffle className="w-2 h-2" />
+                </button>
+                <span className="w-full h-px bg-white/10" />
+                {ACCENT_OPTIONS.filter((c) => c.toLowerCase() !== accent).map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => {
+                      setAccent(c);
+                      setPickerOpen(false);
+                    }}
+                    className="w-4 h-4 rounded-full transition-transform hover:scale-125"
+                    style={{ background: c }}
+                    aria-label={`Set accent ${c}`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+          <Link to="/">nu.</Link>
+        </div>
 
         {/* Hamburger Icon */}
         <div className="md:hidden relative z-10">
@@ -77,7 +151,7 @@ const Header = () => {
             theme="dark"
             color="#ffffff"
             activeTextColor="#000000"
-            colors={["#ffffff", "#00ff00"]}
+            colors={["#ffffff", accent]}
             size="md"
             frame={true}
             particleCount={15}

@@ -77,7 +77,7 @@ const WhiteButton = () => {
           cursor: pointer;
         }
         .white-button:hover .label {
-          color: #00ff00 !important; /* primary green on hover */
+          color: var(--primary) !important; /* accent on hover */
         }
       `}</style>
 

@@ -113,35 +113,41 @@ const ContactSection = () => {
             </div>
           )}
 
-          <form ref={formRef} className="space-y-6" onSubmit={handleSubmit}>
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
-                Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                className="w-full px-4 py-2 rounded-lg border border-gray-600 bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-primary"
-                placeholder="Your name"
-              />
+          <form
+            ref={formRef}
+            className="bg-gray-800/60 backdrop-blur-sm border border-white/5 rounded-2xl p-6 sm:p-8 space-y-5"
+            onSubmit={handleSubmit}
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="name" className="block text-[11px] font-mono uppercase tracking-widest text-gray-500 mb-2">
+                  Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 bg-gray-900/60 text-white placeholder-gray-600 focus:outline-none focus:border-primary/60 transition-colors"
+                  placeholder="Your name"
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className="block text-[11px] font-mono uppercase tracking-widest text-gray-500 mb-2">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 bg-gray-900/60 text-white placeholder-gray-600 focus:outline-none focus:border-primary/60 transition-colors"
+                  placeholder="your.email@example.com"
+                />
+              </div>
             </div>
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                className="w-full px-4 py-2 rounded-lg border border-gray-600 bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-primary"
-                placeholder="your.email@example.com"
-              />
-            </div>
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
+              <label htmlFor="message" className="block text-[11px] font-mono uppercase tracking-widest text-gray-500 mb-2">
                 Message
               </label>
               <textarea
@@ -149,11 +155,11 @@ const ContactSection = () => {
                 name="message"
                 rows="5"
                 required
-                className="w-full px-4 py-2 rounded-lg border border-gray-600 bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-4 py-3 rounded-xl border border-white/10 bg-gray-900/60 text-white placeholder-gray-600 focus:outline-none focus:border-primary/60 transition-colors resize-none"
                 placeholder="Your message..."
               ></textarea>
             </div>
-            <div className="text-center">
+            <div className="text-center pt-1">
               {isSubmitting ? (
                 <button
                   type="submit"

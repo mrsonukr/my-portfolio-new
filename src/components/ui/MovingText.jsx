@@ -1,9 +1,11 @@
 import React from "react";
 import RotatingText from "../RotatingText";
+import { useAccentColor } from "../../theme";
 
 const words = ["Responsive", "Dynamic", "Intuitive", "Innovative", "Scalable"];
 
 const MovingText = () => {
+  const accent = useAccentColor();
   return (
     <div className="flex items-center font-semibold text-2xl h-10 text-white">
       <h2>I Build More</h2>
@@ -16,7 +18,7 @@ const MovingText = () => {
         splitLevelClassName="overflow-hidden"
         rotationInterval={2000}
         highlight={true}
-        highlightColor="#00ff00"
+        highlightColor={accent}
         mainClassName="ml-2 leading-7"
       />
     </div>

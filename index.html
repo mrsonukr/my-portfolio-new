@@ -40,6 +40,18 @@
       }
     })();
   </script>
+  <script>
+    (function () {
+      let accent = localStorage.getItem('accent-color');
+      if (!accent) {
+        const opts = ['#00FF88', '#CCFF00', '#00E5FF', '#A855F7', '#FF7A00'];
+        const i = (parseInt(localStorage.getItem('accent-index') || '-1', 10) + 1) % opts.length;
+        localStorage.setItem('accent-index', i);
+        accent = opts[i];
+      }
+      document.documentElement.style.setProperty('--primary', accent);
+    })();
+  </script>
 </head>
 <body>
   <div id="root"></div>

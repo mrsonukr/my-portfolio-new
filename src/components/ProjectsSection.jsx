@@ -81,7 +81,7 @@ const ProjectsSection = () => {
   }, []);
 
   return (
-    <section className="py-24 bg-gray-900">
+    <section id="work" className="py-24 bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2
           ref={headingRef}
@@ -128,18 +128,13 @@ const ProjectsSection = () => {
               </div>
 
               {/* Info */}
-              <div className="p-4 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <h3 className="text-base font-semibold text-white">
-                    {work.name}
-                  </h3>
-                  <p className="text-xs text-gray-400 mt-0.5 line-clamp-1">
-                    {work.description}
-                  </p>
-                </div>
-                <span className="shrink-0 text-xs font-medium text-primary border border-primary/30 rounded-full px-3 py-1 group-hover:bg-primary group-hover:text-black transition-colors">
-                  Visit
-                </span>
+              <div className="p-4">
+                <h3 className="text-base font-semibold text-white">
+                  {work.name}
+                </h3>
+                <p className="text-xs text-gray-400 mt-0.5 line-clamp-1">
+                  {work.description}
+                </p>
               </div>
             </a>
           ))}

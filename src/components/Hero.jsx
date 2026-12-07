@@ -4,10 +4,12 @@ import Button from "./ui/Button";
 import ScrollButton from "./ui/ScrollButton";
 import LetterGlitch from "./LetterGlitch";
 import { gsap } from "gsap";
+import { useAccentColor } from "../theme";
 
 const Lanyard = lazy(() => import("./Lanyard"));
 
 const Hero = () => {
+  const accent = useAccentColor();
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
   const imageRef = useRef(null);
@@ -22,10 +24,11 @@ const Hero = () => {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const scrollToAbout = () => {
-    const aboutSection = document.getElementById("about");
-    aboutSection?.scrollIntoView({ behavior: "smooth" });
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
+  const scrollToAbout = () => scrollToSection("about");
+  const scrollToWork = () => scrollToSection("work");
 
   useEffect(() => {
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -70,7 +73,7 @@ const Hero = () => {
     >
       <div className="absolute inset-0 pointer-events-none">
         <LetterGlitch
-          glitchColors={["#00ff00", "#61dca3", "#ffffff"]}
+          glitchColors={[accent, "#61dca3", "#ffffff"]}
           baseColor="#d1fae5"
           baseOpacity={0.12}
           density={0.78}
@@ -104,7 +107,7 @@ const Hero = () => {
             <Button
               variant="primary"
               label="View My Work"
-              onClick={scrollToAbout}
+              onClick={scrollToWork}
             />
             <Button
               variant="secondary"
@@ -146,7 +149,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 hidden md:block md:bottom-12">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 hidden md:block md:bottom-12 z-20">
 <ScrollButton onClick={scrollToAbout} />
       </div>
     </section>

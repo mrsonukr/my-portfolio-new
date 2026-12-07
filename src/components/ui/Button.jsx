@@ -86,7 +86,7 @@ const Button = ({ variant = 'primary', label, href = "#", onClick, type = "link"
       <button
         ref={buttonRef}
         onClick={onClick}
-        className={`relative inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-base overflow-hidden transition-colors duration-200 group ${buttonStyle.button}`}
+        className={`relative inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-base overflow-hidden group ${buttonStyle.button}`}
       >
         <span
           ref={flairRef}
@@ -108,7 +108,7 @@ const Button = ({ variant = 'primary', label, href = "#", onClick, type = "link"
       ref={buttonRef}
       href={href}
       onClick={onClick}
-      className={`relative inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-base overflow-hidden transition-colors duration-200 group ${buttonStyle.button}`}
+      className={`relative inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-base overflow-hidden group ${buttonStyle.button}`}
     >
       <span
         ref={flairRef}

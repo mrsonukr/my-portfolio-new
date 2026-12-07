@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 :root {
-    --green: #00ff00;
+    --primary: #00FF88; /* accent color — change here to update the whole site */
+    --green: var(--primary);
     --link: #475467;
     --black: #0A0A0A;
     --font: 'Inter Variable', sans-serif;
@@ -255,31 +256,44 @@ body {
     }
 }
 
-.logo-dot {
+.logo-picker {
+    position: relative;
     display: inline-block;
-    transform-origin: 50% 90%;
-    animation: logoDotPulse 2.4s ease-in-out infinite;
+    width: 0.58em;
+    height: 0.58em;
+    margin: 0 0.04em;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
 }
 
-@keyframes logoDotPulse {
-    0%, 100% {
-        transform: scale(1);
-        text-shadow: none;
+@keyframes pickerPop {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -6px) scale(0.9);
     }
-    8% {
-        transform: scale(1.45);
-        text-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
     }
-    16% {
-        transform: scale(0.95);
-        text-shadow: none;
-    }
-    24% {
-        transform: scale(1.25);
-        text-shadow: 0 0 9px rgba(255, 255, 255, 0.5);
-    }
-    34% {
-        transform: scale(1);
-        text-shadow: none;
-    }
+}
+
+.logo-picker-menu {
+    transform: translate(-50%, 0);
+    animation: pickerPop 0.18s ease-out;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #0A0A0A inset;
+    -webkit-text-fill-color: #ffffff;
+    caret-color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    transition: background-color 9999s ease-out;
 }

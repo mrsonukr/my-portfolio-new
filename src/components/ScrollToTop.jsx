@@ -34,7 +34,7 @@ const ScrollToTop = () => {
   // Dynamic theme-based colors
   const ringColor = isDark ? "#1a1a1a" : "#ffffff"; // fallback bg behind progress
   const arrowBg = isDark ? "#171717" : "#f5f5f5"; // gray-800 / gray-100
-  const arrowColor = isDark ? "#00ff00" : "#00ff00"; // green for light/dark (primary)
+  const arrowColor = "var(--primary)";
 
   return (
     <button

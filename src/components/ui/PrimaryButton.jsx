@@ -72,7 +72,7 @@ const PrimaryButton = () => {
     <>
       <style>{`
         .primary-button {
-          background-color: #00ff00; /* primary green */
+          background-color: var(--primary); /* accent */
           color: black;
           cursor: pointer;
         }

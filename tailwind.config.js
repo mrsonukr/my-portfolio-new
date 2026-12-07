@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#00ff00", // You are naming --green as 'primary'
+        primary: "var(--primary)", // single source: --primary in index.css
         gray: {
           100: "#f5f5f5",
           200: "#e5e5e5",

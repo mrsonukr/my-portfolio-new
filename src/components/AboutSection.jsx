@@ -121,9 +121,9 @@ const AboutSection = () => {
         if (icon) {
           gsap.fromTo(
             icon,
-            { background: `conic-gradient(#22c55e 0%, #374151 0%)` },
+            { background: `conic-gradient(var(--primary) 0%, #262626 0%)` },
             {
-              background: `conic-gradient(#22c55e ${skills[index].percentage}%, #374151 ${skills[index].percentage}%)`,
+              background: `conic-gradient(var(--primary) ${skills[index].percentage}%, #262626 ${skills[index].percentage}%)`,
               duration: 1.5,
               ease: 'power2.out',
               scrollTrigger: {
@@ -265,7 +265,7 @@ const AboutSection = () => {
                     ref={(el) => (skillIconsRef.current[index] = el)}
                     className="relative w-12 h-12 flex items-center justify-center"
                     style={{
-                      background: `conic-gradient(#22c55e 0%, #374151 0%)`,
+                      background: `conic-gradient(var(--primary) 0%, #262626 0%)`,
                       borderRadius: '50%',
                     }}
                   >
