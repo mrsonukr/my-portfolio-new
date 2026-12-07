@@ -74,7 +74,7 @@ const Button = ({ variant = 'primary', label, href = "#", onClick, type = "link"
       flair: "bg-white"
     },
     secondary: {
-      button: "bg-transparent text-white border-2 border-white hover:text-black",
+      button: "bg-black text-white border-2 border-white hover:text-black",
       flair: "bg-white"
     }
   };

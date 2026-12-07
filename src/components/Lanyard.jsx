@@ -458,9 +458,9 @@ const paintStrap = (canvas, image, color, single = false) => {
       return { ratio: along / across, single: true };
     }
     ctx.save();
-    ctx.translate(across, 0);
-    ctx.rotate(Math.PI / 2);
-    ctx.drawImage(image, 0, 0, along, across);
+    ctx.translate(0, along);
+    ctx.rotate(-Math.PI / 2);
+    ctx.drawImage(image, along * 0.07, 0, along, across);
     ctx.restore();
     return { ratio: along / across, single: false };
   }
@@ -811,7 +811,7 @@ const Lanyard = ({
     const backTexture = makeCanvasTexture(backCanvas, anisotropy);
     const strapTexture = makeCanvasTexture(strapCanvas, anisotropy);
     strapTexture.wrapS = THREE.ClampToEdgeWrapping;
-    strapTexture.wrapT = THREE.RepeatWrapping;
+    strapTexture.wrapT = THREE.ClampToEdgeWrapping;
     const grain = buildGrainTexture();
     const weave = buildWeaveTexture();
     const foilUniforms = {
@@ -923,7 +923,7 @@ const Lanyard = ({
 
     const repaintStrap = () => {
       const s = settingsRef.current;
-      const strap = paintStrap(strapCanvas, images.strap, parseColor(s.strapColor, [0.07, 0.07, 0.07]), true);
+      const strap = paintStrap(strapCanvas, images.strap, parseColor(s.strapColor, [0.07, 0.07, 0.07]), false);
       tileRatio = strap.ratio;
       strapSingle = strap.single;
       weave.repeat.set(2, strapSingle ? 8 : 2 * tileRatio);
@@ -1098,7 +1098,7 @@ const Lanyard = ({
         across.copy(side).multiplyScalar(Math.cos(angle)).addScaledVector(facing, Math.sin(angle));
         facing.crossVectors(tangent, across);
         const p = points[i];
-        const v = (1 - i / (SAMPLES - 1)) * repeats;
+        const v = (1 - i / (SAMPLES - 1)) * repeats + 0.025;
         for (let c = 0; c < columns; c++) {
           const k = i * columns + c;
           const offset = (BAND_COLUMNS[c] - 0.5) * width;

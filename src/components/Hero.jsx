@@ -121,7 +121,7 @@ const Hero = () => {
           {isDesktop && (
           <Suspense fallback={<div className="w-full h-full" />}>
             <Lanyard
-              frontImage="/images/me-fade.png"
+              frontImage="/images/Front.webp"
               imageFit="contain"
               cardColor="#9ca3af"
               orientation="portrait"
@@ -130,8 +130,8 @@ const Hero = () => {
               size={0.45}
               anchor="center"
               strapLength={0.42}
-              strapColor="#1f2937"
-              strapImage="/images/react-logo.svg"
+              strapColor="#e40000"
+              strapImage="/images/Strap.png"
               strapWidth={0.72}
               metal="silver"
               gravity={1}

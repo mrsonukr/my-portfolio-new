@@ -38,8 +38,10 @@ const Header = () => {
   return (
     <header className="fixed top-0 left-0 w-full z-[55]">
       {/* iOS Liquid Glass Background */}
-      <div className={`absolute inset-x-0 top-0 h-[calc(100%+64px)] transition-all duration-300 [mask-image:linear-gradient(to_bottom,black_35%,transparent_90%)] [-webkit-mask-image:linear-gradient(to_bottom,black_35%,transparent_90%)] ${
-        isScrolled
+      <div className={`absolute inset-x-0 top-0 h-[calc(100%+64px)] transition-[background-color,backdrop-filter] duration-300 [mask-image:linear-gradient(to_bottom,black_calc(100%-80px),transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black_calc(100%-80px),transparent)] ${
+        menuOpen
+          ? 'bg-gray-900/85 backdrop-blur-2xl'
+          : isScrolled
           ? 'bg-gray-900/70 backdrop-blur-2xl'
           : 'bg-transparent'
       }`}></div>
@@ -87,7 +89,7 @@ const Header = () => {
             gooeyness={0.5}
             wobble={0.5}
             hoverEffect={true}
-            style={{ '--gn-frame': 'rgba(31, 41, 55, 0.78)' }}
+            style={{ '--gn-frame': 'rgba(31, 41, 55, 0.78)', '--gn-frame-shadow': 'none' }}
           />
         </div>
       </div>
@@ -95,30 +97,48 @@ const Header = () => {
       {/* Mobile Menu */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-500 ease-out ${
-          menuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          menuOpen ? 'max-h-[360px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        {/* Mobile Menu iOS Glass Background */}
-        <div className="absolute inset-0 bg-gray-900/80 backdrop-blur-2xl"></div>
-
         {/* Mobile Menu Content */}
-        <div className="relative px-4 pb-6 pt-4 space-y-2">
-          {navLinks.map((link) => (
-            <div key={link.href}>
+        <nav className="relative px-5 pb-4 pt-2">
+          {navLinks.map((link, i) => {
+            const active = isActive(link.href);
+            return (
               <Link
+                key={link.href}
                 to={link.href}
                 onClick={toggleMenu}
-                className={`block px-4 py-3.5 rounded-2xl transition-all duration-300 backdrop-blur-sm ${
-                  isActive(link.href)
-                    ? 'text-black font-semibold bg-white'
-                    : 'text-slate-300 hover:text-primary bg-[#1F2937]'
+                style={{ transitionDelay: menuOpen ? `${60 + i * 55}ms` : '0ms' }}
+                className={`group flex items-center justify-between py-3.5 border-b border-white/5 last:border-0 transition-all duration-500 ease-out ${
+                  menuOpen ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'
                 }`}
               >
-                {link.label}
+                <span className="flex items-baseline gap-3">
+                  <span className={`text-[11px] font-mono ${active ? 'text-primary' : 'text-slate-600'}`}>
+                    0{i + 1}
+                  </span>
+                  <span
+                    className={`text-xl font-semibold tracking-wide transition-colors duration-300 ${
+                      active ? 'text-primary' : 'text-slate-200 group-hover:text-white'
+                    }`}
+                  >
+                    {link.label}
+                  </span>
+                </span>
+                <span
+                  className={`transition-all duration-300 ${
+                    active
+                      ? 'text-primary'
+                      : 'text-slate-600 group-hover:text-primary group-hover:translate-x-1'
+                  }`}
+                >
+                  {active ? '●' : '→'}
+                </span>
               </Link>
-            </div>
-          ))}
-        </div>
+            );
+          })}
+        </nav>
       </div>
     </header>
   );
