@@ -10,7 +10,7 @@ import ScrollToTop from './components/ScrollToTop';
 
 const App = () => {
   return (
-    <Router>
+    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ThemeProvider>
         <div className="min-h-screen bg-gray-900">
           <Header />

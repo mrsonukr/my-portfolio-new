@@ -14,35 +14,36 @@ const Projects = () => {
   const categories = [
     'All',
     'Web',
-    'Mobile',
+    'App',
     'UI/UX',
     'Backend'
   ];
 
-  const [filteredProjects, setFilteredProjects] = useState([]);
-  const [paginatedProjects, setPaginatedProjects] = useState([]);
+  const filteredProjects = allProjects.filter(project => {
+    const matchesSearch = project.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          project.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = selectedCategory === 'All' || project.category === selectedCategory.toLowerCase();
+    return matchesSearch && matchesCategory;
+  });
+
+  const totalPages = Math.ceil(filteredProjects.length / projectsPerPage);
+  const paginatedProjects = filteredProjects.slice(
+    (currentPage - 1) * projectsPerPage,
+    currentPage * projectsPerPage
+  );
 
   useEffect(() => {
-    const filtered = allProjects.filter(project => {
-      const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          project.description.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesCategory = selectedCategory === 'All' || project.category === selectedCategory.toLowerCase();
-      return matchesSearch && matchesCategory;
-    });
-    setFilteredProjects(filtered);
     setCurrentPage(1); // Reset to first page when filters change
     window.scrollTo({ top: 0 });
-    setIsLoading(false);
   }, [searchTerm, selectedCategory]);
 
   useEffect(() => {
-    const startIndex = (currentPage - 1) * projectsPerPage;
-    const endIndex = startIndex + projectsPerPage;
-    setPaginatedProjects(filteredProjects.slice(startIndex, endIndex));
     window.scrollTo({ top: 0 });
-  }, [currentPage, filteredProjects]);
+  }, [currentPage]);
 
-  const totalPages = Math.ceil(filteredProjects.length / projectsPerPage);
+  useEffect(() => {
+    setIsLoading(false);
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-900 pt-20">
@@ -71,13 +72,13 @@ const Projects = () => {
           )}
         </div>
 
-        {filteredProjects.length === 0 && (
+        {!isLoading && filteredProjects.length === 0 && (
           <div className="text-center py-12">
             <p className="text-gray-400">No projects found matching your criteria.</p>
           </div>
         )}
 
-        {totalPages > 1 && (
+        {!isLoading && totalPages > 1 && paginatedProjects.length > 0 && (
           <div className="flex justify-center mt-12 space-x-2">
             {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
               <button

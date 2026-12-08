@@ -1,5 +1,5 @@
 import React from "react";
-import { Github, ExternalLink, Image, Star } from "lucide-react";
+import { Github, ExternalLink, Image, Star, Lock } from "lucide-react";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
 
@@ -33,7 +33,7 @@ const ProjectCard = ({ project, loading }) => {
     category = 'Uncategorized',
     html_url = '',
     demoLink = '',
-    date = '',
+    isPrivate = false,
     stars = 0
   } = project;
 
@@ -61,21 +61,6 @@ const ProjectCard = ({ project, loading }) => {
           </div>
         )}
 
-        {/* Category Badge */}
-        <div className="absolute bottom-3 right-3">
-          <span className="bg-black text-white px-2 py-1 rounded-full text-xs font-medium">
-            {category || 'Project'}
-          </span>
-        </div>
-
-        {/* Date Badge */}
-        {date && (
-          <div className="absolute top-3 left-3">
-            <span className="bg-black text-white px-2 py-1 rounded-full text-xs font-medium">
-              {date}
-            </span>
-          </div>
-        )}
       </div>
 
       {/* Content */}
@@ -101,7 +86,7 @@ const ProjectCard = ({ project, loading }) => {
             )}
           </div>
           <div className="flex items-center gap-1">
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-500 capitalize">
               {category || 'Web'}
             </span>
           </div>
@@ -118,15 +103,25 @@ const ProjectCard = ({ project, loading }) => {
             <ExternalLink className="w-3 h-3" />
             Preview
           </a>
-          <a
-            href={html_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 bg-gray-700 text-white px-2 py-1.5 rounded text-xs font-medium hover:bg-gray-600 transition-colors duration-200 flex items-center justify-center gap-1"
-          >
-            <Github className="w-3 h-3" />
-            GitHub
-          </a>
+          {isPrivate ? (
+            <span
+              title="Private repository"
+              className="flex-1 bg-gray-700 text-white px-2 py-1.5 rounded text-xs font-medium flex items-center justify-center gap-1"
+            >
+              <Lock className="w-3 h-3" />
+              GitHub
+            </span>
+          ) : (
+            <a
+              href={html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 bg-gray-700 text-white px-2 py-1.5 rounded text-xs font-medium hover:bg-gray-600 transition-colors duration-200 flex items-center justify-center gap-1"
+            >
+              <Github className="w-3 h-3" />
+              GitHub
+            </a>
+          )}
         </div>
       </div>
     </div>

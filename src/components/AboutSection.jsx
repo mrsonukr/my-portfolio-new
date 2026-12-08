@@ -200,7 +200,7 @@ const AboutSection = () => {
           {/* Photo */}
           <div className={`${cardClass} lg:col-span-1 lg:row-span-2 !p-0`}>
             <img
-              src="/images/me-fade.png"
+              src="/images/me-fade.webp"
               alt="Sonu Kumar"
               className="w-full h-full min-h-[280px] object-cover object-top"
             />

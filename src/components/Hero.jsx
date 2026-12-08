@@ -134,7 +134,7 @@ const Hero = () => {
               anchor="center"
               strapLength={0.42}
               strapColor="#e40000"
-              strapImage="/images/Strap.png"
+              strapImage="/images/Strap.webp"
               strapWidth={0.72}
               metal="silver"
               gravity={1}
