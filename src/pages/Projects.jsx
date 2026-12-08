@@ -14,9 +14,7 @@ const Projects = () => {
   const categories = [
     'All',
     'Web',
-    'App',
-    'UI/UX',
-    'Backend'
+    'App'
   ];
 
   const filteredProjects = allProjects.filter(project => {
