@@ -12,11 +12,11 @@ const Projects = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   const categories = [
-    'all',
-    'web',
-    'mobile',
-    'ui/ux',
-    'backend'
+    'All',
+    'Web',
+    'Mobile',
+    'UI/UX',
+    'Backend'
   ];
 
   const [filteredProjects, setFilteredProjects] = useState([]);
@@ -54,7 +54,7 @@ const Projects = () => {
             setSearchTerm={setSearchTerm} 
             selectedCategory={selectedCategory}
             setSelectedCategory={setSelectedCategory}
-            categories={categories.map(cat => cat.charAt(0).toUpperCase() + cat.slice(1))}
+            categories={categories}
             placeholder="Search projects..."
           />
         </div>
@@ -85,7 +85,7 @@ const Projects = () => {
                 onClick={() => setCurrentPage(page)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors
                   ${currentPage === page
-                    ? 'bg-primary text-black'
+                    ? 'bg-primary text-[var(--on-primary)]'
                     : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                   }`}
               >

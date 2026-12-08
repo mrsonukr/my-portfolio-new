@@ -104,7 +104,7 @@ const RotatingText = forwardRef((props, ref) => {
     effect = 'slide',
     direction = 'up',
     highlight = false,
-    highlightColor = '#a855f7',
+    highlightColor = '#F43F5E',
     animatePresenceMode = 'wait',
     animatePresenceInitial = false,
     rotationInterval = 2000,

@@ -10,7 +10,16 @@ const navLinks = [
   { label: "Gallery", href: "/gallery" },
 ];
 
-const ACCENT_OPTIONS = ['#00FF88', '#CCFF00', '#00E5FF', '#A855F7', '#FF7A00'];
+const ACCENT_OPTIONS = [
+  '#00FF88', // mint
+  '#CCFF00', // lime
+  '#00E5FF', // cyan
+  '#8B5CF6', // violet
+  '#EC4899', // pink
+  '#F43F5E', // rose
+  '#FF7A00', // orange
+  '#EAB308', // gold
+];
 
 const nextAccent = (current) => {
   const i = ACCENT_OPTIONS.findIndex(
@@ -65,7 +74,7 @@ const Header = () => {
   return (
     <header className="fixed top-0 left-0 w-full z-[55]">
       {/* iOS Liquid Glass Background */}
-      <div className={`absolute inset-x-0 top-0 h-[calc(100%+64px)] transition-[background-color,backdrop-filter] duration-300 [mask-image:linear-gradient(to_bottom,black_calc(100%-80px),transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black_calc(100%-80px),transparent)] ${
+      <div className={`absolute inset-x-0 top-0 h-[calc(100%+64px)] pointer-events-none transition-[background-color,backdrop-filter] duration-300 [mask-image:linear-gradient(to_bottom,black_calc(100%-80px),transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black_calc(100%-80px),transparent)] ${
         menuOpen
           ? 'bg-gray-900/85 backdrop-blur-2xl'
           : isScrolled

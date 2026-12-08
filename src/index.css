@@ -4,6 +4,7 @@
 
 :root {
     --primary: #00FF88; /* accent color — change here to update the whole site */
+    --on-primary: #0A0A0A; /* readable text/icon color on --primary bg */
     --green: var(--primary);
     --link: #475467;
     --black: #0A0A0A;

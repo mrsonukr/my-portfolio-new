@@ -70,7 +70,7 @@ const Button = ({ variant = 'primary', label, href = "#", onClick, type = "link"
 
   const styles = {
     primary: {
-      button: "bg-primary text-black hover:text-black",
+      button: "bg-primary text-[var(--on-primary)] hover:text-black",
       flair: "bg-white"
     },
     secondary: {

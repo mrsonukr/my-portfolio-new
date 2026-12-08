@@ -73,7 +73,7 @@ const PrimaryButton = () => {
       <style>{`
         .primary-button {
           background-color: var(--primary); /* accent */
-          color: black;
+          color: var(--on-primary);
           cursor: pointer;
         }
         .primary-button:hover .label {

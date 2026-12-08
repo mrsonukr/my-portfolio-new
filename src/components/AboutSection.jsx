@@ -67,9 +67,9 @@ const socials = [
 ];
 
 const contact = [
-  { icon: <FaEnvelope className="w-5 h-5 text-black" />, label: 'Email', value: 'mssonukr@gmail.com' },
-  { icon: <FaMapMarkerAlt className="w-5 h-5 text-black" />, label: 'Location', value: 'Ambala, Haryana - 133207' },
-  { icon: <FaPhone className="w-5 h-5 text-black rotate-90" />, label: 'Phone', value: '+91 70615 43815' },
+  { icon: <FaEnvelope className="w-5 h-5 text-[var(--on-primary)]" />, label: 'Email', value: 'mssonukr@gmail.com' },
+  { icon: <FaMapMarkerAlt className="w-5 h-5 text-[var(--on-primary)]" />, label: 'Location', value: 'Ambala, Haryana - 133207' },
+  { icon: <FaPhone className="w-5 h-5 text-[var(--on-primary)] rotate-90" />, label: 'Phone', value: '+91 70615 43815' },
 ];
 
 const AboutSection = () => {

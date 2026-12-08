@@ -113,7 +113,7 @@ const ProjectCard = ({ project, loading }) => {
             href={demoLink || html_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 bg-primary text-black px-2 py-1.5 rounded text-xs font-medium hover:bg-opacity-80 transition-colors duration-200 flex items-center justify-center gap-1"
+            className="flex-1 bg-primary text-[var(--on-primary)] px-2 py-1.5 rounded text-xs font-medium hover:bg-opacity-80 transition-colors duration-200 flex items-center justify-center gap-1"
           >
             <ExternalLink className="w-3 h-3" />
             Preview
